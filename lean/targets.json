@@ -24,6 +24,30 @@
           "value": "幂和基中的共同弱符号将普通色对称函数的经典正性现象推广到所有无环星图目标，包括有限目标阶数截断单项式展开的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "K₂ is the smallest target. Nonbipartite or looped sources have zero coloring sum. Edgeless and empty sources are included, with the degree-zero empty partition in the latter case. The lift assigns zero to monomial lengths exceeding the star order.",
+        "correspondence": {
+          "conclusion": "The rational power-sum coefficients after the standard involution are all nonnegative or all nonpositive for the same pair (G,L).",
+          "correspondence": "The target polynomial first counts each pair of a homomorphism and a bijective labeling once. Its coefficient at a sorted representative determines the ordinary monomial coordinate by symmetry. Appending zeros in the missing monomial lengths gives the degreewise lift from Definition 1.1 and Lemma 3.1. With N variables, every partition of degree N has length at most N. Specialization to N variables therefore preserves the whole degree-N monomial basis, and over ℚ the power-sum basis has unique coefficients there. The exponent N−length is the standard omega sign. The disjunction follows the quantifiers for G and the number of leaves.",
+          "definitions": "Use the $H$-chromatic symmetric function of Definition 1.1: sum the monomial $\\prod_{v\\in V(G)}x_{\\phi(f(v))}$ over every graph homomorphism $f:G\\to H$ and every bijective labeling $\\phi:V(H)\\to[L]$. Extend this polynomial in $L$ variables by retaining its ordinary monomial-symmetric coefficients and setting coefficients for partitions of length greater than $L$ to zero. For $N=|V(G)|$ and a partition $\\lambda\\vdash N$, the standard involution satisfies $\\omega(p_\\lambda)=(-1)^{N-\\ell(\\lambda)}p_\\lambda$. The sign may depend on $G,L$ but must be common to all partitions, and zero is permitted.",
+          "hypotheses": "Every finite undirected source graph and every loopless star with at least one leaf. Lean uses l for the leaf count.",
+          "reviewer": "site-review-WZFvSbgmpq-kHe4IQyxsykiTd0VrITysWj_AhAfAvww",
+          "scope": "The manuscript agrees with v2 Conjecture 9.6 and EJC Conjecture 79 for every finite G and every L≥2. There are no connectivity, bipartiteness, size-comparison or parity hypotheses. In the paper's wider graph convention, a source loop forces the sum to vanish and suppressing parallel edges preserves the sum. Empty and edgeless source graphs are included.",
+          "source_statement": "Eagles et al., §9.4, EJC Conjecture 79 p. 38 and arXiv:2011.06063v2 Conjecture 9.6 p. 36: for every graph G and every n≥1, omega(X_G^(S_{n+1})) is p-monotone."
+        },
+        "dependencies": "Definition 1.1, §2, Lemma 3.1, and §9.4 of the paper. The Lean target imports Mathlib polynomial, graph and symmetry definitions. The separate candidate proof uses the fixed TrureTuring expansion, uniqueness bridge and full conjecture theorem.",
+        "domains": "Graphs range over arbitrary finite vertex sets with adjacency. The target vertices form Fin (l+1), and the power-sum basis is indexed by all partitions of the source cardinality with rational coefficients.",
+        "evidence": {
+          "audit_sha256": "3a771785b7ed6ee5b9f3b240bc7b7fd115a763b52c620400919c68cd7e326334",
+          "owner_pull_request": 1,
+          "proposal_sha256": "def81492a66ba8edc681d6480fe5ddb9604c84fb779006662eb7f24514106d69"
+        },
+        "nonvacuity": "K₂ colored by K₂ gives a nonzero labeling sum 4m_(1,1). The coefficient equality determines all coordinates, and the sign is shared across partitions.",
+        "preparer": "site-publication-f576e6c1a08d2ba681dee5df9ca27381315d48b6",
+        "reviewer": "site-review-WZFvSbgmpq-kHe4IQyxsykiTd0VrITysWj_AhAfAvww",
+        "source_sha256": "a9bce0879d12faca3b5f97769cc87a21e94e1a27aec788ca84a3d59241a63c9d",
+        "target_digest": "896ae2ed68803f3837999ec534761ca5fce0d90b7efc3d76ca2db275276f2a94"
+      },
       "source": {
         "authors": [
           "Nancy Mae Eagles",
@@ -38,7 +62,7 @@
         "revision": "f576e6c1a08d2ba681dee5df9ca27381315d48b6",
         "sha256": "a9bce0879d12faca3b5f97769cc87a21e94e1a27aec788ca84a3d59241a63c9d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "896ae2ed68803f3837999ec534761ca5fce0d90b7efc3d76ca2db275276f2a94"
     }
   }
