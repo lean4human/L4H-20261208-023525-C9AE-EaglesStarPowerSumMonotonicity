@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One leaf gives K₂. The source may have no vertices, no edges, isolated vertices, multiple components or no bipartition.",
+      "clause": "source-and-star",
+      "conclusion": "The full range of pairs quantified in the conjecture is present before the common-sign requirement.",
+      "definitions": "Fin (l + 1) indexes the star with center zero. The pullback of the complete graph on Bool makes a pair adjacent exactly when one endpoint is zero and the other is a leaf.",
+      "dependencies": "Section 2 identifies S_{l+1} with K_{1,l}; SimpleGraph and Fintype provide the finite simple source convention.",
+      "hypotheses": "The lower bound is 1 ≤ l. There is no source-size or connectedness hypothesis.",
+      "nonvacuity": "The pair with G=K₂ and one target leaf admits homomorphisms and has a nonzero coloring sum.",
+      "quantifiers": "A finite vertex type, an arbitrary simple graph on it and an arbitrary leaf count are universally quantified.",
+      "scope_and_credit": "Nancy Mae Eagles, Angèle M. Foley, Alice Huang, Elene Karangozishvili and Annan Yu posed the conjecture in arXiv:2011.06063v1, §9.4, Conjecture 9.6 (2020), with the same statement in v2 p. 36 and journal Conjecture 79 p. 38. Their Proposition 9.7 / 80 treats connected bipartite sources with enough leaves, with a further parity-restricted discussion. Shao Yuan Lin and Laura Pierson establish the large-target sign in arXiv:2511.08665v1, §3.1, Proposition 3.1.1 and Lemma 3.1.2. For a bipartite source with edges the threshold is at least the sum of the larger component side sizes in leaves. The fixed TrureTuring theorem eagles_conjecture79 covers all finite simple sources and all stars of order at least two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty source the vertex product is one for the unique empty homomorphism and each labeling. With no homomorphisms the whole sum is zero.",
+      "clause": "labeling-sum-and-lift",
+      "conclusion": "The expression in the target is the degreewise lift of the paper's finite labeling sum, with its full labeling multiplicity.",
+      "definitions": "Under the paper's coloring rule, κ=φ∘f and f=φ⁻¹∘κ. The finite label set has size L, so its injective labelings are bijections. Symmetry under relabeling lets one representative recover the coefficient of each ordinary monomial symmetric function.",
+      "dependencies": "Eagles et al. Definition 1.1 and Lemma 3.1. The fixed module Coloring proves chromatic_at_target and the symmetry and degree statements used in that bridge.",
+      "hypotheses": "Target variables are indexed by Fin (l + 1); ordinary monomial coefficients with length above l+1 are set to zero in the lift.",
+      "nonvacuity": "For G=K₂ and H=K₂ there are two homomorphisms and two labelings, giving 4 x₁x₂ before lifting.",
+      "quantifiers": "Every homomorphism and every permutation of the entire target alphabet are summed. Each partition of the source order has a monomial coordinate.",
+      "scope_and_credit": "The original H-chromatic symmetric function is attributed to the five paper authors. The pinned TrureTuring contribution supplies the Lean coefficient bridge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients are allowed. The degree-zero case has one empty partition and exponent zero. A vanishing function satisfies both inequalities.",
+      "clause": "omega-and-common-sign",
+      "conclusion": "The expansion equality pins down b, and the sign disjunction is exactly p-monotonicity of omega(X).",
+      "definitions": "b gives the coefficients of the lifted X in the rational power sums. Multiplication of b(p) by (−1)^(N−length(p)) gives the corresponding coefficient after omega.",
+      "dependencies": "The standard involution sends p_k to (−1)^(k−1)p_k. The pinned Coloring module proves starPowerCoeff_expansion and starPowerCoeff_unique.",
+      "hypotheses": "Using N variables preserves all degree-N monomial coordinates. Over ℚ the degree-N power sums form a basis there.",
+      "nonvacuity": "For G=K₂ and H=K₂, X=4m_(1,1)=2(p_(1,1)−p_(2)); applying omega gives two positive coefficients.",
+      "quantifiers": "For each ordered pair of graph and leaf count, there is one coefficient family indexed by every partition of N. A single choice of weak sign precedes the universal check over partitions.",
+      "scope_and_credit": "Nancy Mae Eagles, Angèle M. Foley, Alice Huang, Elene Karangozishvili and Annan Yu posed the conjecture in arXiv:2011.06063v1, §9.4, Conjecture 9.6 (2020), with the same statement in v2 p. 36 and journal Conjecture 79 p. 38. Their Proposition 9.7 / 80 treats connected bipartite sources with enough leaves, with a further parity-restricted discussion. Shao Yuan Lin and Laura Pierson establish the large-target sign in arXiv:2511.08665v1, §3.1, Proposition 3.1.1 and Lemma 3.1.2. For a bipartite source with edges the threshold is at least the sum of the larger component side sizes in leaves. The fixed TrureTuring theorem eagles_conjecture79 covers all finite simple sources and all stars of order at least two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument covers graphs with both loops and parallel edges as well as loopless graphs with isolated vertices.",
+      "clause": "simple-source-reduction",
+      "conclusion": "A source with a loop has no homomorphism, hence zero coefficients. For a loopless source, replacing parallel edges by one edge preserves all terms of the sum.",
+      "definitions": "Adjacency is the existence of an edge between two vertices. Multiple parallel edges repeat the same condition on a vertex map.",
+      "dependencies": "Section 2 defines adjacency via the incidence relation, and the proper coloring condition on p. 2 tests adjacency.",
+      "hypotheses": "The target star has no loops. The original paper uses simple graphs by default from §2 onward.",
+      "nonvacuity": "A parallel-edge pair between two vertices has the same nonzero coloring sum as a single edge.",
+      "quantifiers": "All finite simple sources are represented, and reduction of a loopless finite multigraph preserves the same vertex set.",
+      "scope_and_credit": "The wider graph convention and its reduction are documented in both portal languages. The frozen Lean statement uses the simple source convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "def81492a66ba8edc681d6480fe5ddb9604c84fb779006662eb7f24514106d69",
+  "repository": "lean4human/L4H-20261208-023525-C9AE-EaglesStarPowerSumMonotonicity",
+  "reviewer_operation": "site-review-WZFvSbgmpq-kHe4IQyxsykiTd0VrITysWj_AhAfAvww",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript agrees with v2 Conjecture 9.6 and EJC Conjecture 79 for every finite G and every L≥2. There are no connectivity, bipartiteness, size-comparison or parity hypotheses. In the paper's wider graph convention, a source loop forces the sum to vanish and suppressing parallel edges preserves the sum. Empty and edgeless source graphs are included. The target polynomial first counts each pair of a homomorphism and a bijective labeling once. Its coefficient at a sorted representative determines the ordinary monomial coordinate by symmetry. Appending zeros in the missing monomial lengths gives the degreewise lift from Definition 1.1 and Lemma 3.1. With N variables, every partition of degree N has length at most N. Specialization to N variables therefore preserves the whole degree-N monomial basis, and over ℚ the power-sum basis has unique coefficients there. The exponent N−length is the standard omega sign. The disjunction follows the quantifiers for G and the number of leaves. The adjacent e- and Schur-monotonicity problem and the large-target partial results are distinct from this one conjecture. The bilingual portal formulations give the same quantifiers and weak sign.",
+  "source_digest": "a9bce0879d12faca3b5f97769cc87a21e94e1a27aec788ca84a3d59241a63c9d",
+  "target_id": "proposition"
+}

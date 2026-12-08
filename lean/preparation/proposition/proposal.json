@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite undirected graph $G$ and every integer $L\\ge 2$, let $H=S_L=K_{1,L-1}$ be the loopless star on $L$ vertices.",
+      "id": "source-and-star",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : SimpleGraph V) (l : ℕ), 1 ≤ l →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the $H$-chromatic symmetric function of Definition 1.1: sum the monomial $\\prod_{v\\in V(G)}x_{\\phi(f(v))}$ over every graph homomorphism $f:G\\to H$ and every bijective labeling $\\phi:V(H)\\to[L]$. Extend this polynomial in $L$ variables by retaining its ordinary monomial-symmetric coefficients and setting coefficients for partitions of length greater than $L$ to zero.",
+      "id": "labeling-sum-and-lift",
+      "lean_fragment": "noncomputable def EaglesStarProblem.finiteLabelSum {V : Type} [Fintype V] (G : SimpleGraph V)\n    (l : ℕ) : MvPolynomial (Fin (l + 1)) ℚ := by\n  classical\n  letI := Fintype.ofFinite (G →g EaglesStarProblem.star l)\n  exact ∑ f : G →g EaglesStarProblem.star l, ∑ π : Equiv.Perm (Fin (l + 1)),\n    ∏ v, X (π (f v))\n\n/-- Place the positive parts of a partition on distinct variables, with zero padding. -/\nnoncomputable def EaglesStarProblem.representative {n m : ℕ} (p : n.Partition)\n    (_h : p.parts.card ≤ m) : Fin m →₀ ℕ :=\n  Finsupp.equivFunOnFinite.symm fun i =>\n    if hi : i.val < p.parts.toList.length then p.parts.toList[i.val] else 0\n\n/-- Lift the ordinary monomial coefficients, assigning zero to lengths beyond the target. -/\nnoncomputable def EaglesStarProblem.chromatic {V : Type} [Fintype V] (G : SimpleGraph V) (l : ℕ) :\n    MvPolynomial (Fin (Fintype.card V)) ℚ :=\n  ∑ p : (Fintype.card V).Partition,\n    C (if h : p.parts.card ≤ l + 1 then\n      (EaglesStarProblem.finiteLabelSum G l).coeff (EaglesStarProblem.representative p h)\n      else 0) * msymm (Fin (Fintype.card V)) ℚ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N=|V(G)|$ and a partition $\\lambda\\vdash N$, the standard involution satisfies $\\omega(p_\\lambda)=(-1)^{N-\\ell(\\lambda)}p_\\lambda$. The sign may depend on $G,L$ but must be common to all partitions, and zero is permitted.",
+      "id": "omega-and-common-sign",
+      "lean_fragment": "∃ b : (Fintype.card V).Partition → ℚ,\n      (∑ p, C (b p) * psumPart (Fin (Fintype.card V)) ℚ p) =\n        EaglesStarProblem.chromatic G l ∧\n      ((∀ p, 0 ≤ (-1 : ℚ) ^ (Fintype.card V - p.parts.card) * b p) ∨\n       (∀ p, (-1 : ℚ) ^ (Fintype.card V - p.parts.card) * b p ≤ 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses all finite simple graphs, including disconnected, edgeless and empty graphs, with $l=L-1\\ge1$. In the paper’s wider coloring convention, a loop in $G$ precludes a homomorphism to a loopless star and gives zero, while parallel edges repeat an adjacency condition and can be suppressed. Thus the same conclusion covers the wider finite-graph convention.",
+      "id": "simple-source-reduction",
+      "lean_fragment": "(G : SimpleGraph V) (l : ℕ), 1 ≤ l →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f576e6c1a08d2ba681dee5df9ca27381315d48b6",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the ordinary monomial lift and its exact rational power-sum expansion, expressing one common weak sign for each finite source and each loopless star of order at least two.",
+      "credit": "Nancy Mae Eagles, Angèle M. Foley, Alice Huang, Elene Karangozishvili and Annan Yu posed the conjecture in arXiv:2011.06063v1, §9.4, Conjecture 9.6 (2020), with the same statement in v2 p. 36 and journal Conjecture 79 p. 38. Their Proposition 9.7 / 80 treats connected bipartite sources with enough leaves, with a further parity-restricted discussion. Shao Yuan Lin and Laura Pierson establish the large-target sign in arXiv:2511.08665v1, §3.1, Proposition 3.1.1 and Lemma 3.1.2. For a bipartite source with edges the threshold is at least the sum of the larger component side sizes in leaves. The fixed TrureTuring theorem eagles_conjecture79 covers all finite simple sources and all stars of order at least two.",
+      "motivation": "For ordinary chromatic symmetric functions the standard involution gives power-sum positivity. Star targets ask whether an analogous common sign persists after the finite alphabet cuts off longer monomial terms.",
+      "statement": "For every finite undirected graph $G$ and every integer $L\\ge 2$, let $H=S_L=K_{1,L-1}$ be the loopless star on $L$ vertices. Prove that $\\omega(X_G^H)$ is $p$-monotone. In other words, for each fixed pair $(G,L)$, the coefficients of $\\omega(X_G^H)$ in the rational power-sum basis $p_\\lambda$ are either all nonnegative or all nonpositive.",
+      "title": "Power-sum monotonicity for star targets (Eagles et al., Conjecture 79)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标刻画普通单项式系数的提升及其有理幂和展开，要求对每个有限源图与每个至少二阶的无环星图，所有经标准对合后的系数有共同弱符号。",
+      "credit": "Nancy Mae Eagles、Angèle M. Foley、Alice Huang、Elene Karangozishvili 和 Annan Yu 在 2020 年预印本第一版提出猜想 9.6，第二版第 36 页沿用，期刊第 38 页编号 79。原文命题 9.7／80 给出连通二分源图的大星图情形，并讨论各分量两侧奇偶性相同的情形。Shao Yuan Lin 与 Laura Pierson 在预印本 2511.08665v1 第 3.1 节处理较大的星图。固定提交中的 TrureTuring 定理 eagles_conjecture79 覆盖任意有限简单源图和所有至少二阶的星图。",
+      "motivation": "普通色对称函数经标准对合后具有幂和正性。星图目标的有限标号会截断较长分拆，原猜想问在此情形下幂和系数是否仍有共同弱符号。",
+      "statement": "对任意有限无向图 $G$ 和任意整数 $L\\ge2$，令 $H=S_L=K_{1,L-1}$ 为具有 $L$ 个顶点的无环星图。证明 $\\omega(X_G^H)$ 关于幂和基单调。即对每个固定的 $(G,L)$，$\\omega(X_G^H)$ 在有理幂和基 $p_\\lambda$ 下的所有系数均非负，或均非正。",
+      "title": "星图目标的幂和单调性（Eagles 等，猜想 79）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-023525-C9AE-EaglesStarPowerSumMonotonicity",
+  "review_scope": {
+    "boundary_cases": "K₂ is the smallest target. Nonbipartite or looped sources have zero coloring sum. Edgeless and empty sources are included, with the degree-zero empty partition in the latter case. The lift assigns zero to monomial lengths exceeding the star order.",
+    "correspondence": {
+      "conclusion": "The rational power-sum coefficients after the standard involution are all nonnegative or all nonpositive for the same pair (G,L).",
+      "correspondence": "The target polynomial first counts each pair of a homomorphism and a bijective labeling once. Its coefficient at a sorted representative determines the ordinary monomial coordinate by symmetry. Appending zeros in the missing monomial lengths gives the degreewise lift from Definition 1.1 and Lemma 3.1. With N variables, every partition of degree N has length at most N. Specialization to N variables therefore preserves the whole degree-N monomial basis, and over ℚ the power-sum basis has unique coefficients there. The exponent N−length is the standard omega sign. The disjunction follows the quantifiers for G and the number of leaves.",
+      "definitions": "Use the $H$-chromatic symmetric function of Definition 1.1: sum the monomial $\\prod_{v\\in V(G)}x_{\\phi(f(v))}$ over every graph homomorphism $f:G\\to H$ and every bijective labeling $\\phi:V(H)\\to[L]$. Extend this polynomial in $L$ variables by retaining its ordinary monomial-symmetric coefficients and setting coefficients for partitions of length greater than $L$ to zero. For $N=|V(G)|$ and a partition $\\lambda\\vdash N$, the standard involution satisfies $\\omega(p_\\lambda)=(-1)^{N-\\ell(\\lambda)}p_\\lambda$. The sign may depend on $G,L$ but must be common to all partitions, and zero is permitted.",
+      "hypotheses": "Every finite undirected source graph and every loopless star with at least one leaf. Lean uses l for the leaf count.",
+      "reviewer": "site-review-WZFvSbgmpq-kHe4IQyxsykiTd0VrITysWj_AhAfAvww",
+      "scope": "The manuscript agrees with v2 Conjecture 9.6 and EJC Conjecture 79 for every finite G and every L≥2. There are no connectivity, bipartiteness, size-comparison or parity hypotheses. In the paper's wider graph convention, a source loop forces the sum to vanish and suppressing parallel edges preserves the sum. Empty and edgeless source graphs are included.",
+      "source_statement": "Eagles et al., §9.4, EJC Conjecture 79 p. 38 and arXiv:2011.06063v2 Conjecture 9.6 p. 36: for every graph G and every n≥1, omega(X_G^(S_{n+1})) is p-monotone."
+    },
+    "dependencies": "Definition 1.1, §2, Lemma 3.1, and §9.4 of the paper. The Lean target imports Mathlib polynomial, graph and symmetry definitions. The separate candidate proof uses the fixed TrureTuring expansion, uniqueness bridge and full conjecture theorem.",
+    "domains": "Graphs range over arbitrary finite vertex sets with adjacency. The target vertices form Fin (l+1), and the power-sum basis is indexed by all partitions of the source cardinality with rational coefficients.",
+    "nonvacuity": "K₂ colored by K₂ gives a nonzero labeling sum 4m_(1,1). The coefficient equality determines all coordinates, and the sign is shared across partitions.",
+    "preparer": "site-publication-f576e6c1a08d2ba681dee5df9ca27381315d48b6",
+    "reviewer": "site-review-WZFvSbgmpq-kHe4IQyxsykiTd0VrITysWj_AhAfAvww",
+    "source_sha256": "a9bce0879d12faca3b5f97769cc87a21e94e1a27aec788ca84a3d59241a63c9d",
+    "target_digest": "896ae2ed68803f3837999ec534761ca5fce0d90b7efc3d76ca2db275276f2a94"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nancy Mae Eagles",
+      "Angèle M. Foley",
+      "Alice Huang",
+      "Elene Karangozishvili",
+      "Annan Yu"
+    ],
+    "locator": "Journal §9.4, Conjecture 79, p. 38. arXiv:2011.06063v2, §9.4, Conjecture 9.6, p. 36. Definition 1.1, §2, and Lemma 3.1 give the coloring sum, graph conventions, and monomial coefficients.",
+    "path": "README.md",
+    "prior_credit": "The original paper proves the sufficiently large star case for connected bipartite graphs (journal Proposition 80, preprint Proposition 9.7), and discusses sufficiently large stars for disconnected bipartite graphs with equal parity of component side sizes. Lin and Pierson (2025), Proposition 3.1.1 and Lemma 3.1.2, establish the large-star sign when $L\\ge M+1$, where $M$ is the sum of the larger side sizes over bipartite connected components, including the boundary. The pinned trureturing proof covers all finite simple sources and all $L\\ge2$, including the remaining $2\\le L\\le M$ edge-bearing bipartite range and the truncated edgeless range $2\\le L<N$, using stable-partition refinements and an alternating Stirling-sum inequality. The nonbipartite case vanishes. The trureturing proof is a separate formalized contribution.",
+    "revision": "f576e6c1a08d2ba681dee5df9ca27381315d48b6",
+    "sha256": "a9bce0879d12faca3b5f97769cc87a21e94e1a27aec788ca84a3d59241a63c9d"
+  },
+  "source_digest": "a9bce0879d12faca3b5f97769cc87a21e94e1a27aec788ca84a3d59241a63c9d",
+  "sources": {
+    "README.md": {
+      "sha256": "a9bce0879d12faca3b5f97769cc87a21e94e1a27aec788ca84a3d59241a63c9d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Eval\nimport Mathlib.Combinatorics.SimpleGraph.Maps\nimport Mathlib.Data.Finsupp.Multiset\nimport Mathlib.Data.Fintype.Perm\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\n\nopen Finset MvPolynomial\nopen scoped BigOperators\n\n/-- The loopless star with `l` leaves and center zero. -/\nnoncomputable def EaglesStarProblem.star (l : ℕ) : SimpleGraph (Fin (l + 1)) :=\n  (⊤ : SimpleGraph Bool).comap fun i => decide (i = 0)\n\n/-- Sum over all homomorphisms and bijective labelings of the target. -/\nnoncomputable def EaglesStarProblem.finiteLabelSum {V : Type} [Fintype V] (G : SimpleGraph V)\n    (l : ℕ) : MvPolynomial (Fin (l + 1)) ℚ := by\n  classical\n  letI := Fintype.ofFinite (G →g EaglesStarProblem.star l)\n  exact ∑ f : G →g EaglesStarProblem.star l, ∑ π : Equiv.Perm (Fin (l + 1)),\n    ∏ v, X (π (f v))\n\n/-- Place the positive parts of a partition on distinct variables, with zero padding. -/\nnoncomputable def EaglesStarProblem.representative {n m : ℕ} (p : n.Partition)\n    (_h : p.parts.card ≤ m) : Fin m →₀ ℕ :=\n  Finsupp.equivFunOnFinite.symm fun i =>\n    if hi : i.val < p.parts.toList.length then p.parts.toList[i.val] else 0\n\n/-- Lift the ordinary monomial coefficients, assigning zero to lengths beyond the target. -/\nnoncomputable def EaglesStarProblem.chromatic {V : Type} [Fintype V] (G : SimpleGraph V) (l : ℕ) :\n    MvPolynomial (Fin (Fintype.card V)) ℚ :=\n  ∑ p : (Fintype.card V).Partition,\n    C (if h : p.parts.card ≤ l + 1 then\n      (EaglesStarProblem.finiteLabelSum G l).coeff (EaglesStarProblem.representative p h)\n      else 0) * msymm (Fin (Fintype.card V)) ℚ p\n\n/-- The rational power-sum expansion has a common weak sign after applying omega. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (l : ℕ), 1 ≤ l →\n    ∃ b : (Fintype.card V).Partition → ℚ,\n      (∑ p, C (b p) * psumPart (Fin (Fintype.card V)) ℚ p) =\n        EaglesStarProblem.chromatic G l ∧\n      ((∀ p, 0 ≤ (-1 : ℚ) ^ (Fintype.card V - p.parts.card) * b p) ∨\n       (∀ p, (-1 : ℚ) ^ (Fintype.card V - p.parts.card) * b p ≤ 0))\n\n",
+    "state": "preparing",
+    "target_digest": "896ae2ed68803f3837999ec534761ca5fce0d90b7efc3d76ca2db275276f2a94"
+  },
+  "target_id": "proposition"
+}
